@@ -1,5 +1,7 @@
 # causalwm — supplementary package for *From Causal Factor Investing to Causal Factor Discovery*
 
+**Paper:** [`paper.pdf`](paper.pdf) (anonymized submission version).
+
 The paper's champion world-model encoder as an installable package, plus the
 evaluation harness that reproduces every headline number.  The encoder is **151
 human-readable feature programs — zero learned weights** (six seeded
