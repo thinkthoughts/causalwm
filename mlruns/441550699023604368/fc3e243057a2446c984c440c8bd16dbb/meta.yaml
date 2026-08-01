@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/kyuksel/Desktop/worldmodel_new/paper_icaif/reproduce/mlruns/441550699023604368/fc3e243057a2446c984c440c8bd16dbb/artifacts
+end_time: 1785583988104
+entry_point_name: ''
+experiment_id: '441550699023604368'
+lifecycle_stage: active
+run_id: fc3e243057a2446c984c440c8bd16dbb
+run_name: mlflow_recorder
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1785583987624
+status: 4
+tags: []
+user_id: kyuksel

@@ -181,3 +181,20 @@ the same class ships in the `causalwm` package itself and works today through
 here because a discovered, weight-free, auditable feature set seems like a
 useful third point next to Alpha158 and Alpha360 — but the package route is a
 perfectly good outcome and we will close the PR without argument.
+
+## Verification (run 2026-08-01, macOS arm64, Python 3.10, qlib 0.9.7 + torch 2.13.0)
+
+Against a real Qlib CSI 300 store (`~/.qlib/qlib_data/cn_data`):
+
+| Check | Result |
+|---|---|
+| Handler test-suite (`test_causalwm_handler.py`) | **9 passed, 1 skipped** (the skip is the torch-absent case, unreachable when torch is installed) |
+| Column contract vs the reference implementation | `CausalWM357` matches **Alpha158** exactly: `_data` is 2-level, `fetch()` returns 1 level (Qlib's `CS_ALL` drops the outer level), `fetch(col_set=CS_RAW)` is 2-level |
+| `qrun workflow_config_lightgbm_CausalWM357.yaml` | **completes end to end**: IC 0.0709, ICIR 0.4732, Rank IC 0.0574, Rank ICIR 0.3273 |
+| Causal-lag property (features at *t* use only data <= *t*) | max abs. difference **0.000e+00** over 4,720 shared rows |
+| Encoder vs the discovery engine's reference features | **max abs. difference 6.1e-05** over 220,428 windows x 472 features |
+
+The `qrun` figures above are a **smoke test, not a benchmark**: one 2020 test split on a
+locally truncated store (it ends 2020-09), Qlib's daily label, LightGBM. They demonstrate
+that the workflow runs and produces sane output. The evaluation we stand behind is the
+purged-CPCV comparison in the section above.

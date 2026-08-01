@@ -1,0 +1,9 @@
+artifact_location: file:///Users/kyuksel/Desktop/worldmodel_new/paper_icaif/reproduce/mlruns/441550699023604368
+creation_time: 1785583986764
+effective_trace_archival_retention: null
+experiment_id: '441550699023604368'
+last_update_time: 1785583986764
+lifecycle_stage: active
+name: workflow
+trace_location: null
+workspace: default

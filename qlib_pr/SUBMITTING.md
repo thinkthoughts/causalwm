@@ -126,3 +126,14 @@ holds the feature computation *and* a standalone copy of the handler;
 If the upstream file changes during review, mirror the change into
 `causalwm/qlib_handler.py` (and vice versa) — the only intentional differences
 are how qlib is imported and where the computation comes from.
+
+## Reproducing on macOS: two environment quirks (unrelated to this handler)
+
+Both fire before Qlib touches the dataset and affect any `qrun`, Alpha158 included:
+
+1. **mlflow file-store deprecation** — recent mlflow refuses Qlib's default `./mlruns`
+   backend. Run with `MLFLOW_ALLOW_FILE_STORE=true qrun ...`, or migrate to a sqlite backend.
+2. **LightGBM cannot load `libomp.dylib`** — pip's macOS LightGBM wheel needs an OpenMP
+   runtime. `conda install -c conda-forge libomp` (or `brew install libomp`) fixes it.
+
+Neither occurs on the Linux CI images Qlib tests on.
