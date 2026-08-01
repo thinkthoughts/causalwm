@@ -10,3 +10,5 @@ dist/
 
 # experiments.py writes its run output here (results/ holds the reference JSONs)
 /results.json
+mlruns/
+*.pkl
