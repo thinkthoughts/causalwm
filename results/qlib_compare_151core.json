@@ -1,0 +1,51 @@
+{
+ "meta": {
+  "phi": "151-champion mechanism core (first 111 programs, 357 columns), strict past-only peerc",
+  "harness": "Qlib CSI300 (public cn_data store), identical pipeline/universe/splits for every feature set; linear readout = ridge + sign-1/N; train <= 2021-12-31, valid 2022, test 2023-2025",
+  "note": "rank-IC at 4 dp and ICIR at 2 dp as printed by the comparison run; the wm_phi year-2025 cell was recomputed after the original fit was OOM-killed. This is the experiment the AlphaWM151 handler + workflow yaml let a Qlib user re-run.",
+  "sets": {
+   "alpha158": {
+    "rows": 1369618,
+    "n_feats": 158,
+    "dates": ["2017-01-03", "2025-05-30"],
+    "names": 681
+   },
+   "alpha360": {
+    "rows": 1369618,
+    "n_feats": 360,
+    "dates": ["2017-01-03", "2025-05-30"],
+    "names": 681
+   },
+   "wm_phi": {
+    "rows": 1142935,
+    "n_feats": 357,
+    "dates": ["2018-01-02", "2025-05-30"],
+    "names": 638
+   }
+  }
+ },
+ "table": {
+  "ridge+1/N|1-day": {
+   "alpha158": {"rank_ic": -0.0007, "icir": -0.01},
+   "alpha360": {"rank_ic": -0.0089, "icir": -0.06},
+   "wm_phi": {"rank_ic": 0.0085, "icir": 0.08}
+  },
+  "ridge+1/N|1-week": {
+   "alpha158": {"rank_ic": 0.0112, "icir": 0.08},
+   "alpha360": {"rank_ic": -0.0087, "icir": -0.06},
+   "wm_phi": {"rank_ic": 0.0183, "icir": 0.16}
+  },
+  "ridge+1/N|2-week": {
+   "alpha158": {"rank_ic": 0.0201, "icir": 0.14},
+   "alpha360": {"rank_ic": -0.0, "icir": -0.0},
+   "wm_phi": {"rank_ic": 0.0195, "icir": 0.18}
+  }
+ },
+ "per_year_ridge_2week_rank_ic": {
+  "2021": {"alpha158": -0.0072, "alpha360": -0.0155, "wm_phi": -0.0201},
+  "2022": {"alpha158": 0.0261, "alpha360": -0.0156, "wm_phi": 0.0445},
+  "2023": {"alpha158": -0.0034, "alpha360": 0.0031, "wm_phi": -0.0015},
+  "2024": {"alpha158": 0.0225, "alpha360": -0.0095, "wm_phi": 0.0256},
+  "2025": {"alpha158": 0.0762, "alpha360": 0.0116, "wm_phi": 0.0571}
+ }
+}
