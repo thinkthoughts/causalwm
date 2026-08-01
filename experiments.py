@@ -34,7 +34,7 @@ Input data contract (all panels are files you supply; NOTHING is downloaded)
     history over the span are kept (full-history universe, constant cross-section).
 --etf-discovery / --etf-transfer : OPTIONAL weekly close panel for the exposure
     channels, parquet or csv — first column (or the index) named 'date', then one
-    column per ticker in encoder_151.ETF_TICKERS.  Omitted -> the encoder runs
+    column per ticker in causalwm.ETF_TICKERS.  Omitted -> the encoder runs
     core-only (exposure channels zero; per the paper, core-only is the BEST
     transfer configuration, not a degraded mode).
 Sector labels are NOT needed: the sector channels select each stock's sector
@@ -69,8 +69,8 @@ import torch
 from scipy.stats import norm
 from sklearn.linear_model import RidgeCV
 
-from encoder_151 import (CORE_COLS, L, N_CORE_PROGRAMS, PROGRAMS,
-                         ChampionEncoder151, synthetic_ohlcv_panel)
+from causalwm import (CORE_COLS, L, N_CORE_PROGRAMS, PROGRAMS,
+                      ChampionEncoder151, synthetic_ohlcv_panel)
 
 # ---- protocol constants (frozen; identical to the paper) ------------------- #
 ALPH = np.logspace(-4, 4, 9)   # ridge lambda grid
@@ -462,7 +462,7 @@ def main():
     ap.add_argument("--transfer", default=None,
                     help="weekly stock OHLCV panel of the transfer market (optional)")
     ap.add_argument("--etf-discovery", default=None,
-                    help="weekly close panel for encoder_151.ETF_TICKERS, discovery market "
+                    help="weekly close panel for causalwm.ETF_TICKERS, discovery market "
                          "(optional; omit -> core-only features)")
     ap.add_argument("--etf-transfer", default=None,
                     help="weekly close panel for the transfer market (optional)")

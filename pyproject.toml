@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "causalwm"
+version = "0.1.0"                 # keep in sync with causalwm.__version__
+description = "Weight-free, closed-form stock world-model features: 151 discovered programs, 472 columns, zero learned parameters"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+keywords = [
+    "quantitative-finance",
+    "factor-investing",
+    "feature-engineering",
+    "causal-discovery",
+    "world-model",
+    "qlib",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.20",
+    "pandas>=1.3",
+    "torch>=1.13",
+]
+
+[project.optional-dependencies]
+# the Qlib data handler (causalwm.qlib_handler.CausalWM357)
+qlib = ["pyqlib"]
+# the paper's CPCV harness, experiments.py
+experiments = ["scikit-learn>=1.0", "scipy>=1.7", "pyarrow>=8.0"]
+
+[project.scripts]
+causalwm = "causalwm.encoder:_cli"
+
+[project.urls]
+Homepage = "https://github.com/kayuksel/causalwm"
+Source = "https://github.com/kayuksel/causalwm"
+
+[tool.setuptools]
+packages = ["causalwm"]

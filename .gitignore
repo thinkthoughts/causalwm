@@ -1,3 +1,12 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# packaging / build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# experiments.py writes its run output here (results/ holds the reference JSONs)
+/results.json

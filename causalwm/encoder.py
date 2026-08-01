@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""encoder_151.py — stand-alone PyTorch port of the 151-program stock world-model
-champion encoder (hand-cleaned rewrite of the auto-generated port).
+"""causalwm.encoder — stand-alone PyTorch port of the 151-program stock
+world-model champion encoder (hand-cleaned rewrite of the auto-generated port).
 
 phi = ChampionEncoder151()(x)                          # channels -> features
 out = ChampionEncoder151().encode_ohlcv(stock_ohlcv)   # raw OHLCV -> features
 
 This ONE file covers the full pipeline  weekly OHLCV -> 50-channel bank -> phi.
+It has no intra-package imports: it also runs as a loose script (``python
+encoder.py``) exactly as it did before the package layout.
 
 Zero-data tour (no downloads, seeded synthetic panel generated in-file):
-    python encoder_151.py                    # end-to-end OHLCV->channels->phi demo
-    python encoder_151.py --list-programs    # browse the 151 discovered programs
-    python encoder_151.py --show ret_weighted_reversal   # print one program's source
+    python -m causalwm                     # end-to-end OHLCV->channels->phi demo
+    python -m causalwm --list-programs     # browse the 151 discovered programs
+    python -m causalwm --show ret_weighted_reversal   # one program's source
+    python -m causalwm --selftest          # seeded numeric checksum
 
 Input contract (forward)
 ------------------------

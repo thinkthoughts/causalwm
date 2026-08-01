@@ -1,33 +1,31 @@
-# LightGBM on AlphaWM151 (world-model champion features), in the exact layout of
+# LightGBM on CausalWM357, in the exact layout of
 # examples/benchmarks/LightGBM/workflow_config_lightgbm_Alpha158.yaml.
 #
-# Run from this directory (so module_path qlib_handler resolves):
-#     PYTHONPATH=. qrun workflow_config_lightgbm_AlphaWM151.yaml
+#   pip install causalwm      # optional dependency: the 111 feature programs
+#   qrun examples/benchmarks/LightGBM/workflow_config_lightgbm_CausalWM357.yaml
 #
-# Notes:
-#   * requires torch in the qlib environment (the features are computed by a
-#     weight-free PyTorch module; CPU is fine);
-#   * the handler serves WEEKLY rows (Friday-stamped; daily bars are resampled
-#     internally) with the paper-native label LABEL0 = logret[t+1] + logret[t+2];
-#   * features are served RAW; the fit-ranged RobustZScoreNorm below is the
-#     leak-safe replacement for the encoder's full-sample standardize option;
-#   * core_only: true serves the paper's 357-column mechanism core (no ETF data
-#     needed); supply etf_data + core_only: false for the full 472 columns;
-#   * the 2016 start leaves the encoder its 52-week warm-up before the 2017
-#     train start.
+# Differences from the Alpha158 config, all forced by the handler and all
+# deliberate (see qlib/contrib/data/causalwm_handler.py):
+#   * rows are WEEKLY (W-FRI, Friday-stamped): the model trains and predicts
+#     once a week, so the backtest rebalances weekly, and SigAnaRecord's
+#     ann_scaler is 52 (weeks/year) instead of 252 (days/year);
+#   * the label is Alpha158's Ref($close, -2)/Ref($close, -1) - 1 read on the
+#     weekly grid (buy next week's close, sell the week after);
+#   * features are served RAW, so a fit-ranged RobustZScoreNorm is required
+#     (this is the handler default, spelled out here for visibility);
+#   * the handler over-fetches 420 calendar days before start_time for the
+#     encoder's 52-week window, so the segments below need no extra warm-up.
 qlib_init:
     provider_uri: "~/.qlib/qlib_data/cn_data"
     region: cn
 market: &market csi300
 benchmark: &benchmark SH000300
 data_handler_config: &data_handler_config
-    start_time: 2016-01-01
+    start_time: 2008-01-01
     end_time: 2020-08-01
-    fit_start_time: 2017-01-01
-    fit_end_time: 2018-12-31
+    fit_start_time: 2008-01-01
+    fit_end_time: 2014-12-31
     instruments: *market
-    core_only: true
-    # etf_data: my_etf_weekly_closes.parquet   # weekly closes for encoder_151.ETF_TICKERS
     infer_processors:
         - class: RobustZScoreNorm
           kwargs:
@@ -45,7 +43,7 @@ port_analysis_config: &port_analysis_config
             topk: 50
             n_drop: 5
     backtest:
-        start_time: 2020-01-01
+        start_time: 2017-01-01
         end_time: 2020-08-01
         account: 100000000
         benchmark: *benchmark
@@ -74,13 +72,13 @@ task:
         module_path: qlib.data.dataset
         kwargs:
             handler:
-                class: AlphaWM151
-                module_path: qlib_handler
+                class: CausalWM357
+                module_path: qlib.contrib.data.causalwm_handler
                 kwargs: *data_handler_config
             segments:
-                train: [2017-01-01, 2018-12-31]
-                valid: [2019-01-01, 2019-12-31]
-                test: [2020-01-01, 2020-08-01]
+                train: [2008-01-01, 2014-12-31]
+                valid: [2015-01-01, 2016-12-31]
+                test: [2017-01-01, 2020-08-01]
     record:
         - class: SignalRecord
           module_path: qlib.workflow.record_temp
@@ -91,7 +89,7 @@ task:
           module_path: qlib.workflow.record_temp
           kwargs:
             ana_long_short: False
-            ann_scaler: 252
+            ann_scaler: 52
         - class: PortAnaRecord
           module_path: qlib.workflow.record_temp
           kwargs:
