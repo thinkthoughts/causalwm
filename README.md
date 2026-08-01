@@ -2,6 +2,11 @@
 
 **Paper:** [`paper.pdf`](paper.pdf) (anonymized submission version).
 
+**Interactive cockpit:** [`cockpit.html`](cockpit.html) — open it in a browser (no server, no
+network, no build). Everything below is driven by the discovered model: the family causal graph and
+its cross-market refit, per-stock screening and attribution, `do`-style stress replays, knockouts,
+latent rollouts, and the readable program listing.
+
 The paper's champion world-model encoder as an installable package, plus the
 evaluation harness that reproduces every headline number.  The encoder is **151
 human-readable feature programs — zero learned weights** (six seeded
