@@ -2,8 +2,11 @@
 
 **Paper:** [`paper.pdf`](paper.pdf) (anonymized submission version).
 
-**Interactive cockpit:** [`cockpit.html`](cockpit.html) — open it in a browser (no server, no
-network, no build). Everything below is driven by the discovered model: the family causal graph and
+**Interactive cockpit:** <https://kayuksel.github.io/causalwm/cockpit.html> — opens directly in a
+browser, nothing to install. (Locally: clone or download the repo and open `cockpit.html`; it is a
+single self-contained file with no server, network, or build step. Note that clicking `cockpit.html`
+*on github.com* shows the source rather than the app, because GitHub serves raw HTML as plain text —
+use the link above.) Everything in it is driven by the discovered model: the family causal graph and
 its cross-market refit, per-stock screening and attribution, `do`-style stress replays, knockouts,
 latent rollouts, and the readable program listing.
 
