@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.88in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage{microtype,xcolor,hyperref,fancyhdr,enumitem}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{182635}
+\definecolor{accent}{HTML}{195E66}
+\definecolor{muted}{HTML}{4D6470}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={From Causal Factor Discovery to Independent Relationship Verification},pdfauthor={Reading Level Test (RLT)}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\sffamily\color{muted} RLT-CAUSALWM-001}
+\rhead{\small\sffamily\color{muted} Research continuation}
+\cfoot{\small\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=*}
+\newcommand{\claim}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newcommand{\finding}[1]{\par\smallskip\noindent\textit{#1}\quad}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Va}{\operatorname{Var}}
+\newcommand{\Co}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\begin{document}
+{\color{accent}\sffamily\small READING LEVEL TEST (RLT)\hfill DISCUSSION DRAFT 0.1}\par
+\vspace{12pt}
+{\Huge\bfseries\color{ink} From Causal Factor Discovery\\to Independent Relationship Verification\par}
+\vspace{7pt}
+{\Large\color{muted} A mathematical continuation of Kamer Ali Yuksel's neuro-symbolic world model\par}
+\vspace{12pt}
+{\large Dan Hawkley / Reading Level Test (RLT)}\\
+18 December 2026\quad\textbullet\quad AI-assisted discussion draft; author review pending\\
+\href{https://github.com/thinkthoughts/causalwm}{github.com/thinkthoughts/causalwm}\quad\textbullet\quad\href{https://rlt-fro.now}{rlt-fro.now}
+
+\section*{Abstract}
+Yuksel's causal factor discovery system evolves readable feature programs and distinguishes their dynamics from a fitted financial readout \cite{yuksel}. This suggests a further research question: which mathematical relationships can be established independently of the values assigned to their outcomes? We formulate a separation of state transition, observation, and evaluation; give elementary results on value reversal, observational equivalence, overlapping windows, and objective-dependent selection; and propose a reciprocal verification protocol for symbolic discovery. These deductions concern explicit abstract models. They do not establish causal identification in financial markets or reproduce the reported empirical results. The proposed tests are intended to distinguish mathematical correspondence, computational reproducibility, predictive regularity, and evidence for a physical or empirical mechanism.
+
+\section{Introduction}
+The central distinction in Yuksel's paper is between the dynamics of a discovered representation and the mapping of that representation to returns. The reported model consists of 151 feature programs, with a transferable core of 111 programs. The paper separately audits a 129-program discovery-stage checkpoint grouped into 28 families. Across the two markets studied, the reported interval for correlation of fitted dynamics entries is $[0.90,0.92]$, whereas the interval for the return-readout weights is $[-0.17,0.71]$ (\cite{yuksel}, \S 4.6). These are reported observations, not independently verified findings.
+
+The RLT continuation asks whether the relationship can be studied before assigning a payoff to it. For example, the same recorded change may be valued differently by different observers; the assignment of a value is itself a relationship to be specified. Similarly, a physical observation such as an exhalation containing carbon dioxide does not require an assumed survival objective in order to describe a measured exchange of matter. The analogy is methodological, not a claim that market behavior follows molecular laws.
+
+\textbf{Scope.} We derive six propositions and register experiments; we do not introduce a trading method, claim novel general theorems of statistics, or infer that the original system is invalid. The novelty proposed here is the organization of these distinctions into a verifiable discovery workflow.
+
+\clearpage
+\section{Separating relationship from assigned value}
+Let $S$ be a state space, $T:S\to S$ a transition, $O:S\to X$ an observation map, and $V:S\to\R$ an assigned evaluation. A recorded transition may be represented by $(O(s),O(T(s)))$; its value increment is
+\[
+D_V(s)=V(T(s))-V(s).
+\]
+This simple structure separates the state, the record and the evaluation. A practical system can be stochastic or partially observed; the deterministic case is sufficient for the following deductions.
+
+\claim{Proposition 1 (value reversal).}
+For all $s\in S$, $D_{-V}(s)=-D_V(s)$. More generally, for $a,b\in\R$, $D_{aV+b}(s)=aD_V(s)$.
+
+\textit{Proof.} Expand the definition:
+\[
+(aV(T(s))+b)-(aV(s)+b)=a[V(T(s))-V(s)].
+\]
+Set $a=-1,b=0$ for reversal. The transition $T$ and observation $O$ are unchanged. $\square$
+
+\claim{Example.} Let $S=\R$, $T(x)=2x$, and $O(x)=x$. For the observed pair $(1,2)$, $V_+(x)=x$ yields an increment of $1$, and $V_-(x)=-x$ yields an increment of $-1$. Neither valuation changes the recorded pair or the equation $x_{t+1}=2x_t$.
+
+\claim{Proposition 2 (observational ambiguity).}
+If $O(s)=O(s')$ and $O(T(s))\ne O(T(s'))$, no deterministic function $F:X\to X$ can satisfy $O\circ T=F\circ O$ on all of $S$.
+
+\textit{Proof.} If such an $F$ existed, then
+\[
+O(T(s))=F(O(s))=F(O(s'))=O(T(s')),
+\]
+contradicting the hypothesis. $\square$
+
+\claim{Example.} Take $S=\R^2$, $O(x,y)=x$, and $T(x,y)=(x+y,y)$. The states $(0,1)$ and $(0,2)$ have identical present observations, but distinct subsequent observations. Consequently, an exact deterministic one-step relation on the observed coordinate alone does not exist.
+
+\finding{Interpretation.} A state representation may need additional variables, a history or a probabilistic transition. Strong self-prediction is evidence that a representation is useful, but it is not a proof that the underlying state is fully specified.
+
+\subsection*{What does it mean to factor out a value?}
+Here it means holding a specified transition and observation fixed while changing or omitting the evaluation map. This is a controlled mathematical comparison, not the assertion that purposes never affect behavior. Market participants may act on valuations, in which case a change in valuations can alter the actual transition. Such feedback belongs in a larger state model and must be tested; Proposition 1 supplies no invariance theorem for that intervention.
+
+The same qualification applies to biological survival: a measurable physical exchange can be described without using survival as its objective, although organisms' behavior and physiology may be relevant variables. An assigned monetary or biological value should not be silently substituted for the physical record.
+
+\clearpage
+\section{Prediction, intervention and correspondence}
+The paper uses a time-directed graph and independent graph-estimation method as evidence for structure. Temporal direction prevents a future recorded variable from literally preceding a past one, but it need not distinguish common causes from direct causal relationships. The following exact example isolates that logical distinction.
+
+\claim{Proposition 3 (predictive equivalence does not identify intervention).}
+Two structural models can agree on all joint observations of $(X_t,Y_{t+1})$ and disagree on the result of setting $X_t$ externally.
+
+\textit{Construction.} Let $U_t$ be a fair binary random variable. Compare
+\[
+\begin{array}{ll}
+\text{Model A:}& X_t=U_t,\quad Y_{t+1}=X_t,\\
+\text{Model B:}& X_t=U_t,\quad Y_{t+1}=U_t.
+\end{array}
+\]
+In both observational models, $(X_t,Y_{t+1})$ is $(0,0)$ or $(1,1)$ with probability $1/2$ each. In particular, $X_t$ predicts $Y_{t+1}$ perfectly. Under an intervention replacing the structural equation of $X_t$ with $X_t=1$, Model A yields $Y_{t+1}=1$ with probability one; Model B yields $Y_{t+1}=1$ with probability $1/2$. Thus the observational distributions agree while the interventional distributions differ. $\square$
+
+\vspace{5pt}
+\begin{center}
+\color{ink}
+\begin{tabular}{cc}
+\textbf{A: direct relationship} & \textbf{B: common cause}\\[5pt]
+$U_t\longrightarrow X_t\longrightarrow Y_{t+1}$ &
+$X_t\longleftarrow U_t\longrightarrow Y_{t+1}$\\[6pt]
+$\Pr(Y_{t+1}=1\mid do(X_t=1))=1$ &
+$\Pr(Y_{t+1}=1\mid do(X_t=1))=1/2$
+\end{tabular}
+\end{center}
+
+\subsection*{Three different meanings of removing a feature}
+For a discovered family $i$ and a predictor fitted to a feature matrix, at least three operations are available:
+
+\begin{enumerate}
+\item Delete its column and refit the prediction model (an ablation).
+\item Replace its value in a fixed model and propagate the model's predicted effects (a simulated perturbation).
+\item Intervene on the corresponding mechanism in the observed system while holding specified other mechanisms fixed.
+\end{enumerate}
+The first two are computational operations that can be reproduced. The third is a causal claim requiring an intervention semantics and a link to external evidence. The paper's family-deletion and shock experiments are useful tests of the fitted model. They need not be interpreted as equivalent to physical interventions in the markets.
+
+\subsection*{An RLT correspondence requirement}
+For each directed edge, record its source and target, exact lag, units or normalization, signed coefficient, estimator, and assumptions supporting an interventional reading. A temporal edge could be verified as an edge of a fitted transition even if the corresponding causal claim remains open. Rather than assigning a single verdict to the edge, record these two verification obligations independently.
+
+\clearpage
+\section{Window overlap as a negative control}
+The reported representations use a 52-week input window. Adjacent windows can share 51 weeks of raw history. This motivates a null experiment: does a long memory emerge when the underlying observations have no temporal dependence at all?
+
+\claim{Proposition 4 (persistence from overlapping observations).}
+Suppose $(Z_t)_{t\in\mathbb Z}$ are independent, identically distributed, with mean zero and variance $\sigma^2>0$. Let
+\[
+A_t=\frac1L\sum_{j=0}^{L-1}Z_{t-j},\qquad L\ge 1.
+\]
+For any integer $h\ge0$,
+\[
+\Va(A_t)=\frac{\sigma^2}{L},\qquad
+\Co(A_t,A_{t+h})=\frac{\sigma^2\max(L-h,0)}{L^2},
+\quad
+\Corr(A_t,A_{t+h})=\max(1-h/L,0).
+\]
+
+\textit{Proof.} Expanding the covariance gives
+\[
+\frac{1}{L^2}\sum_{j,k=0}^{L-1}
+\Co(Z_{t-j}, Z_{t+h-k}).
+\]
+Independence makes each term zero unless the two time indices coincide. There are $\max(L-h,0)$ such pairs, each with covariance $\sigma^2$. The variance is the case $h=0$, and the correlation follows by division. $\square$
+
+For $L=52$, consecutive window means have correlation $51/52\approx0.981$. At lag 26, correlation remains $0.5$. The underlying sequence is nevertheless independent across time.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(360,130)
+\put(30,18){\vector(1,0){295}}
+\put(30,18){\vector(0,1){100}}
+\put(30,109){\line(3,-1){273}}
+\put(303,18){\line(1,0){15}}
+\put(23,109){\makebox(0,0)[r]{\small 1}}
+\put(23,64){\makebox(0,0)[r]{\small .5}}
+\put(23,18){\makebox(0,0)[r]{\small 0}}
+\put(30,12){\line(0,1){6}}
+\put(166,12){\line(0,1){6}}
+\put(303,12){\line(0,1){6}}
+\put(30,3){\makebox(0,0){\small 0}}
+\put(166,3){\makebox(0,0){\small 26}}
+\put(303,3){\makebox(0,0){\small 52}}
+\put(166,64){\circle*{4}}
+\put(174,75){\makebox(0,0)[l]{\small 26 weeks, correlation 0.5}}
+\put(327,18){\makebox(0,0)[l]{\small lag}}
+\end{picture}
+
+{\small Analytic correlation for a 52-period moving average of independent noise.}
+\end{center}
+
+\finding{Important qualification.} This result is not an explanation of Yuksel's reported rollout half-lives or a comparison with their fitted $R^2$. The measured quantities differ, and the 151 programs are not all window means. It establishes only that representation-induced persistence is a plausible null against which to test the actual system.
+
+The existing persistence baseline in \cite{yuksel}, Table 4, is valuable. The additional control proposed here uses the identical encoder, rank operations, window length, and fitting pipeline on synthetic observations with known dependence. Compare skill beyond the null, not simply absolute self-prediction.
+
+\clearpage
+\section{Discovery under different objectives}
+Write $\Phi$ for the state encoder and $s(\Phi)$ for cross-validated state-prediction skill against the frozen target encoder described in \cite{yuksel}, \S3. Write $f(\Phi)$ for the out-of-sample forward-return skill. Equation 1 combines these terms:
+\[
+J_{\mathrm{joint}}(\Phi)=\sqrt{s(\Phi)f(\Phi)}.
+\]
+For the elementary result below, restrict attention to nonnegative scores, so the square root is real. The behavior of the implementation when either score is negative is an explicit verification obligation, not an assumed convention.
+
+\claim{Proposition 5 (selection order may change).}
+Maximizing $s$ and maximizing $J_{\mathrm{joint}}$ need not select the same candidate.
+
+\textit{Proof by counterexample.} Consider the following possible score pairs:
+\[
+\begin{array}{c|ccc}
+ & s & f & J_{\mathrm{joint}}\\ \hline
+\mathrm{A} & 0.81 & 0.01 & 0.09\\
+\mathrm{B} & 0.49 & 0.25 & 0.35
+\end{array}
+\]
+The state-only criterion prefers A; the product criterion prefers B. Thus a return term can alter admission even when both component scores are strictly out of sample. This is an arithmetic example, not measured model performance. $\square$
+
+The paper explicitly excludes in-sample return fit and uses the forward term to veto degenerate states. We acknowledge this purpose. Removing the forward term is therefore an experimental intervention on the discovery procedure, not a correction asserted to be superior.
+
+\subsection*{Alternative criterion and degeneracy}
+Propose $J_{\mathrm{state}}(\Phi)=s(\Phi)$ with the same frozen target and admissibility checks. Retain the rank guard, require nonconstant outputs, and predefine an evaluation against independent held-out measurements. Otherwise the state objective might favor easy-to-predict but uninformative signals. A valid comparison must not silently change the candidate pool, fold definitions, threshold, or target encoder. We would report both the original threshold and a predeclared sensitivity analysis since the two scores have different scales.
+
+\claim{Proposition 6 (coordinate dependence of an edge).}
+For real vectors $g_t$ and a fixed matrix $M$ satisfying $g_{t+1}-g_t=Mg_t$, any invertible $P$ gives $h_t=Pg_t$ with
+\[
+h_{t+1}-h_t=(PMP^{-1})h_t.
+\]
+Indeed, multiply the original equality by $P$ and substitute $g_t=P^{-1}h_t$. $\square$
+
+For example, $M=\operatorname{diag}(1,2)$ and
+$P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ yield
+$PMP^{-1}=\begin{pmatrix}1&1\\0&2\end{pmatrix}$.
+A zero off-diagonal entry becomes nonzero while the underlying transition is equivalent. This is a coordinate-change identity, not a claim that arbitrary mixing preserves the economic meaning of families. Precisely because family identities matter, comparisons of edge arrays should freeze their coordinate conventions and distinguish coordinate-sensitive from invariant comparisons.
+
+\clearpage
+\section{Registered computational questions}
+The following is a proposed preregistration for subsequent author discussion. No experiment on the released encoder has yet been run for this paper. Before implementation, freeze the code, data, splits, seeds, scoring definitions, tolerances and acceptance criteria. Any exploratory changes should become new registered experiments.
+
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.65in}>{\raggedright\arraybackslash}p{1.15in}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{ID} & \textbf{Question} & \textbf{Design and interpretation}\\
+\midrule
+CW-01 & Program correspondence & Map each registered program to all its outputs, formula, window, data channel, domain, normalization and code location. Check output counts (151 programs / 472 columns; 111 core / 357 columns). Test boundary cases and altered formulas with an independent evaluator. A matching checksum alone does not certify formula equivalence.\\[5pt]
+CW-02 & Window-induced memory & Generate independent synthetic observations and synthetic known dynamics. First verify Proposition 4 on the moving-mean control, then run the original encoder and transition pipeline. Compare held-out prediction and rollouts with the identical null harness, retaining the paper's persistence baseline. A high null score weakens the interpretation of the corresponding statistic as evidence of external dynamics.\\[5pt]
+CW-03 & Objective separation & Compare joint and state-only selection with matched proposals, seeds, frozen targets and data splits. For a fixed parent state, score the same candidate pool under each criterion; for full adaptive runs, record divergence and all trials. Report accepted-set overlap, scores under both metrics, and transfer. Do not declare either criterion better without a stated metric.\\[5pt]
+CW-04 & Identification & Reproduce the two-model construction of Proposition 3 and the paper's synthetic collider benchmark. Analyze false positives and missed detections rather than treating successful examples as universal identification. Distinguish deletion/refit from intervention in result labels.\\[5pt]
+CW-05 & Transfer & Freeze family membership, sign alignment and scaling. Compare fitted matrix entries, prediction on a common held-out coordinate system and behavior under permitted coordinate changes. Use dependence-aware uncertainty intervals and disclose selection of markets, dates and families.\\[5pt]
+CW-06 & Record availability & Document membership as of each observation date, missing values, delistings, data revisions and feature availability times. Compare the full-history restriction with a point-in-time universe if records permit. Test fold membership and overlap between feature and label intervals. Unavailable data is an inconclusive empirical obligation.\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection*{Minimum initial deliverable}
+CW-01 and the synthetic portions of CW-02/CW-04 can begin without original financial panels. CW-03 requires the proposal engine or a declared replacement; frozen programs alone do not license claims about replaying evolutionary discovery. CW-05/CW-06 require appropriately specified records. The published package input contract and internal verification limitations are documented in \cite{repo}; the proposed proof and replay records can use the RLT repositories \cite{rlt}. An independent implementation should be frozen before it is compared with the author's expected outputs, where feasible.
+
+\clearpage
+\section{Reciprocal verification and discussion}
+RLT separates four evidential objects. Each is linked explicitly to its predecessor, without elevating the status of one object to that of another.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.4in}X@{}}
+\toprule
+\textbf{Object} & \textbf{Required correspondence}\\
+\midrule
+Convention & Meaning of each variable, index, unit, and operation.\\
+Written expression & Exact formula, hypotheses, domain and intended relation.\\
+Proved relationship & Proof of the specified statement; proof assumptions and checker recorded where applicable.\\
+Recorded observation & Provenance of test inputs, executable implementation, outputs, error tolerances and external observations.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The formal and empirical obligations have different verdicts. A deductive claim can be checked under explicit hypotheses; a numerical reproduction can be compared within a declared tolerance; an empirical mechanism claim requires observations and identifying assumptions. RLT proposes recording \textsc{Pass}, \textsc{Fail}, \textsc{Unsupported}, \textsc{Timeout}, or \textsc{Inconclusive} for each applicable obligation, with reasons and evidence. These labels are proposed for this study, not reported software test results.
+
+\subsection*{Questions for the original author}
+\begin{enumerate}
+\item Is the intended claim of causal discovery a claim of predictive state structure, interventional identification, or both? What assumptions support each?
+\item Can the discovery ledger, proposal generator and frozen target encoders be shared or specified sufficiently for an independent comparison of objectives?
+\item Which transformations of family coordinates should preserve the interpretation of the 28-family graph?
+\item Is the original point-in-time universe available for a selection-sensitivity comparison, or should the empirical scope remain a full-history cohort?
+\end{enumerate}
+
+\clearpage
+\section{Conclusion}
+Yuksel's work offers an unusually readable artifact on which to study the distinction between a discovered mathematical relationship and a payoff readout. The proposed continuation takes the distinction one step further: separate the representation, transition, recorded observation, evaluation and evidence supporting their correspondence. Some of this work can proceed deductively before code execution; the empirical questions must remain open until the registered tests are performed. The goal is a reciprocal exchange in which the original author can correct the specification and independent reviewers can test it.
+
+\subsection*{Status of the contribution}
+\begin{tabularx}{\textwidth}{@{}p{1.65in}X@{}}
+\toprule
+Deductive results & Six statements, proved or refuted by construction under specified hypotheses.\\
+Empirical results & Attributed to Yuksel; independent reproduction pending.\\
+New experiments & CW-01 through CW-06, proposed for registration after author review.\\
+Formal verification & No machine-checked claims in this version.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Disclosure.} This is an independent, AI-assisted RLT discussion draft, not a coauthored or endorsed continuation. Propositions 1--6 are elementary mathematical deductions or counterexamples with proofs in this manuscript; no Lean kernel replay or independent implementation check is claimed. The source paper and repository documentation were read, not independently reproduced.
+
+\begin{thebibliography}{9}
+\bibitem{yuksel} K. A. Yuksel. \textit{From Causal Factor Investing to Causal Factor Discovery: Evolving a Neuro-Symbolic World Model of the Market}. 1 August 2026. SSRN 7216139. \href{https://doi.org/10.2139/ssrn.7216139}{doi:10.2139/ssrn.7216139}. Attached nine-page version.
+\bibitem{repo} K. A. Yuksel. \textit{causalwm: supplementary package}. \href{https://github.com/kayuksel/causalwm}{Repository}; \href{https://github.com/thinkthoughts/causalwm/blob/daefcde14064c323b4cd3facf53c99d71c6abf6b/README.md}{fork baseline README}, commit daefcde (accessed 18 December 2026). Referenced for program and feature counts, supplied data contract and reproducibility limitations.
+\bibitem{rlt} Reading Level Test. \href{https://github.com/thinkthoughts/rlt}{RLT kernel}; \href{https://github.com/thinkthoughts/rlt-rv}{reciprocal verification software}. Project references; no kernel execution in this study.
+\end{thebibliography}
+\end{document}
